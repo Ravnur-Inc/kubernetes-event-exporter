@@ -9,6 +9,12 @@ WORKDIR /app
 RUN CGO_ENABLED=0 GOOS=linux GO11MODULE=on go build -ldflags="-s -w -X ${PKG}/version.Version=${VERSION}" -a -o /main .
 
 FROM gcr.io/distroless/static:nonroot@sha256:8ce6dd87e9823c5b48dcfb2c8604714ccb351ce59607327bcc4957448da279b5
+
+# The source commit; the build pipeline passes it (ravnurv2development .woodpecker/build-eventexporter.yaml).
+ARG REVISION
+LABEL org.opencontainers.image.source="https://github.com/Ravnur-Inc/kubernetes-event-exporter" \
+      org.opencontainers.image.revision="${REVISION}"
+
 COPY --from=builder --chown=nonroot:nonroot /main /kubernetes-event-exporter
 
 # https://github.com/GoogleContainerTools/distroless/blob/main/base/base.bzl#L8C1-L9C1
