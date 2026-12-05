@@ -1,6 +1,7 @@
 FROM golang:1.27.4@sha256:6c84d962396dfb090cedb41e7ec9e9f979888641bb159a317a2bcb11c4f99bd5 AS builder
 
-# The version the binary reports; our image tags start with it.
+# The version the binary reports; our image tags start with it. Bump it with every change to the
+# exporter's behaviour, so the tag tells which behaviour an image has.
 ARG VERSION=1.7.3
 ENV PKG=github.com/resmoio/kubernetes-event-exporter/pkg
 
